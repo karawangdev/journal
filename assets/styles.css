@@ -122,6 +122,28 @@ code {
   padding-bottom: 1.1rem;
 }
 
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
 .brand-name {
   display: block;
   font-family: var(--font-serif);
@@ -469,7 +491,45 @@ input::placeholder {
 
 /* Submit section */
 .submit-section {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Contact section */
+.contact-section {
   padding: 2.75rem 0 3.25rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.contact-grid p {
+  margin: 0.25rem 0;
+}
+
+.contact-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 
 .submit-steps {
@@ -610,7 +670,8 @@ input::placeholder {
     grid-template-columns: 1fr;
   }
 
-  .zenodo-grid {
+  .zenodo-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 

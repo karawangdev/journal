@@ -5,8 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KarawangDev Journal: Open Preprint &amp; Artifact Archive</title>
   <meta name="description" content="Open-access overlay research journal for KarawangDev preprints, reproducible artifacts, and experimental software systems. Backed by Zenodo." />
+  <link rel="canonical" href="https://journal.karawangdev.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo-square.png" />
+  <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/assets/logo-square.png" />
   <meta name="theme-color" content="#F7F5EE" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#090E0C" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KarawangDev Journal" />
+  <meta property="og:title" content="KarawangDev Journal: Open Preprint &amp; Artifact Archive" />
+  <meta property="og:description" content="Open-access overlay research journal for KarawangDev preprints and reproducible artifacts, archived on Zenodo." />
+  <meta property="og:url" content="https://journal.karawangdev.com/" />
+  <meta property="og:image" content="https://journal.karawangdev.com/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KarawangDev Journal: Open Preprint &amp; Artifact Archive" />
+  <meta name="twitter:description" content="Open-access overlay research journal for KarawangDev preprints and reproducible artifacts, archived on Zenodo." />
+  <meta name="twitter:image" content="https://journal.karawangdev.com/assets/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Periodical",
+    "name": "KarawangDev Journal",
+    "url": "https://journal.karawangdev.com/",
+    "description": "Open-access preprint overlay archive for community research, reproducible software artifacts, and technical experiments from KarawangDev.",
+    "inLanguage": "en",
+    "license": "https://opensource.org/licenses/MIT",
+    "publisher": {
+      "@type": "Organization",
+      "name": "KarawangDev",
+      "url": "https://karawangdev.com",
+      "email": "halo@karawangdev.com",
+      "logo": "https://journal.karawangdev.com/assets/logo-square.png"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -14,14 +47,20 @@
 
   <header class="masthead">
     <div class="container masthead-inner">
-      <div class="brand-block">
-        <a class="brand-name" href="#top">KarawangDev Journal</a>
-        <p class="brand-sub">Open Preprints &amp; Reproducible Artifacts</p>
+      <div class="brand-lockup">
+        <a class="brand-logo-link" href="#top" aria-label="KarawangDev Journal home">
+          <img src="assets/logo.webp" alt="KarawangDev logo" width="40" height="40" class="brand-logo" />
+        </a>
+        <div class="brand-block">
+          <a class="brand-name" href="#top">KarawangDev Journal</a>
+          <p class="brand-sub">Open Preprints &amp; Reproducible Artifacts</p>
+        </div>
       </div>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#papers">Papers</a>
         <a href="#zenodo">Zenodo Sync</a>
         <a href="#submit">Submit</a>
+        <a href="#contact">Contact</a>
         <button type="button" id="theme-toggle" class="btn-outline" aria-label="Switch color theme" aria-pressed="false">
           Sanggabuana (Dark)
         </button>
@@ -73,12 +112,13 @@
         <div>
           <h2 id="zenodo-heading" class="section-title">Zenodo Community Sync</h2>
           <p>
-            Official DOIs are issued by CERN's Zenodo via DataCite. Enter a public Zenodo community slug
-            to fetch live records directly from the Zenodo API, with no backend server required.
+            Official DOIs are issued by CERN's Zenodo via DataCite. This site queries the public
+            <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">karawangdev Zenodo community</a>
+            directly from your browser, with no backend server required.
           </p>
           <p class="muted-small">
-            Tip: set <code>zenodoCommunity</code> inside <code>data/config.json</code> once your community
-            is live so visitors load it automatically.
+            Tip: update <code>zenodoCommunity</code> inside <code>data/config.json</code> if mirroring
+            another community slug.
           </p>
         </div>
         <form id="zenodo-form" class="zenodo-form" novalidate>
@@ -88,7 +128,7 @@
             <button type="submit" class="btn-primary">Fetch records</button>
           </div>
           <div id="zenodo-status" class="state-box" role="status" aria-live="polite">
-            No community slug configured yet. Showing the local curated index above.
+            Waiting for Zenodo community sync.
           </div>
         </form>
       </div>
@@ -119,15 +159,44 @@
         <a class="btn-outline" href="templates/zenodo.template.json" target="_blank" rel="noopener noreferrer">Zenodo metadata JSON</a>
       </div>
     </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-title">Editorial &amp; Contact</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-label">Email</p>
+          <p><a href="mailto:halo@karawangdev.com">halo@karawangdev.com</a></p>
+          <p class="muted-small">Questions, corrections, takedown requests, or submission inquiries.</p>
+        </div>
+        <div>
+          <p class="contact-label">Archive &amp; Code</p>
+          <p>
+            <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">zenodo.org/communities/karawangdev</a>
+          </p>
+          <p class="muted-small">MIT licensed manuscripts and artifacts unless otherwise stated per record.</p>
+        </div>
+        <div>
+          <p class="contact-label">Corrections &amp; Policy</p>
+          <p>
+            <a href="https://karawangdev.com" target="_blank" rel="noopener noreferrer">karawangdev.com</a>
+          </p>
+          <p class="muted-small">New versions mint updated Zenodo DOIs; prior versions remain archived for transparency.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>KarawangDev Journal</strong> (<code>journal.karawangdev.com</code>). Open preprint overlay archive, MIT license.</p>
+      <div class="footer-brand">
+        <img src="assets/logo.webp" alt="KarawangDev" width="24" height="24" class="footer-logo" />
+        <p><strong>KarawangDev Journal</strong> (<code>journal.karawangdev.com</code>). Open preprint overlay archive, MIT license.</p>
+      </div>
       <div class="footer-links">
-        <a href="https://github.com/karawangdev" target="_blank" rel="noopener noreferrer">KarawangDev GitHub</a>
-        <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">Source Repo</a>
-        <a href="https://zenodo.org" target="_blank" rel="noopener noreferrer">Zenodo</a>
+        <a href="mailto:halo@karawangdev.com">halo@karawangdev.com</a>
+        <a href="https://karawangdev.com" target="_blank" rel="noopener noreferrer">KarawangDev</a>
+        <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">Zenodo</a>
       </div>
     </div>
   </footer>

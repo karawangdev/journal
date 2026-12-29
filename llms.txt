@@ -1,0 +1,23 @@
+# KarawangDev Journal
+
+> Open-access preprint overlay archive for community research, reproducible artifacts, and experimental software systems from KarawangDev. Backed by Zenodo DOIs.
+
+Note: KarawangDev Journal is a preprint overlay archive, not a peer-reviewed journal and not SINTA-accredited.
+
+## Key Links
+- Website: https://journal.karawangdev.com/
+- Zenodo Community: https://zenodo.org/communities/karawangdev/
+- Source Repository: https://github.com/karawangdev/journal
+- Contact: halo@karawangdev.com
+- Main Community Site: https://karawangdev.com
+
+## Preprints
+- SEMU v0.3.1 (2026): https://journal.karawangdev.com/papers/semu-v0.3.1.pdf
+  Source: https://github.com/madnaen/semu
+  Raw Benchmark JSON: https://journal.karawangdev.com/papers/semu-v0.3.1-results.json
+
+## Author Templates
+- Typst Template: https://journal.karawangdev.com/templates/karawangdev-paper.typ
+- Example Source: https://journal.karawangdev.com/templates/example-paper.typ
+- Template Preview PDF: https://journal.karawangdev.com/templates/karawangdev-paper-template.pdf
+- Zenodo Metadata JSON: https://journal.karawangdev.com/templates/zenodo.template.json

@@ -41,7 +41,7 @@
       #line(length: 100%, stroke: 0.4pt + kd_border)
       #v(0.2em)
       #text(size: 8pt, fill: kd_muted)[
-        DOI: #doi · License: #license
+        DOI: #doi · License: #license · #link("mailto:halo@karawangdev.com")[halo\@karawangdev.com]
         #h(1fr)
         Page #counter(page).display("1 / 1", both: true)
       ]
@@ -61,8 +61,17 @@
 
   // Title block
   block(width: 100%, stroke: (bottom: 1.5pt + kd_accent), inset: (bottom: 10pt))[
-    #text(size: 8pt, weight: "bold", fill: kd_accent)[KARAWANGDEV JOURNAL · OPEN PREPRINT ARCHIVE]
-    #v(0.35em)
+    #grid(
+      columns: (28pt, 1fr),
+      gutter: 8pt,
+      align: horizon,
+      image("../assets/logo-square.png", width: 26pt, height: 26pt),
+      [
+        #text(size: 8pt, weight: "bold", fill: kd_accent)[KARAWANGDEV JOURNAL · OPEN PREPRINT ARCHIVE] \
+        #text(size: 7.5pt, fill: kd_muted)[journal.karawangdev.com · halo\@karawangdev.com]
+      ],
+    )
+    #v(0.5em)
     #text(size: 16pt, weight: "bold", fill: kd_ink)[#title]
     #v(0.55em)
     #text(size: 10pt, weight: "bold")[#authors.join(", ")] \
