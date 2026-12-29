@@ -57,8 +57,7 @@
         </div>
       </div>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#papers">Papers</a>
-        <a href="#zenodo">Zenodo Sync</a>
+        <a href="#featured">Papers</a>
         <a href="#submit">Submit</a>
         <a href="#contact">Contact</a>
         <button type="button" id="theme-toggle" class="btn-outline" aria-label="Switch color theme" aria-pressed="false">
@@ -83,14 +82,17 @@
     </section>
 
     <section id="featured" class="featured-section" aria-labelledby="featured-heading">
-      <h2 id="featured-heading" class="section-label">Lead Preprint</h2>
+      <div class="section-header">
+        <h2 id="featured-heading" class="section-label">Latest Preprint</h2>
+        <p class="section-caption" id="sync-status" role="status" aria-live="polite">Connecting to Zenodo...</p>
+      </div>
       <div id="featured-slot"></div>
     </section>
 
-    <section id="papers" class="catalog-section" aria-labelledby="papers-heading">
+    <section id="papers" class="catalog-section" aria-labelledby="papers-heading" hidden>
       <div class="section-header">
         <div>
-          <h2 id="papers-heading" class="section-label">Published Index</h2>
+          <h2 id="papers-heading" class="section-label">More Preprints</h2>
           <p class="section-caption" id="catalog-count">Loading index...</p>
         </div>
         <div class="controls">
@@ -107,33 +109,6 @@
       <div id="papers-list" class="paper-list"></div>
     </section>
 
-    <section id="zenodo" class="zenodo-section" aria-labelledby="zenodo-heading">
-      <div class="zenodo-grid">
-        <div>
-          <h2 id="zenodo-heading" class="section-title">Zenodo Community Sync</h2>
-          <p>
-            Official DOIs are issued by CERN's Zenodo via DataCite. This site queries the public
-            <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">karawangdev Zenodo community</a>
-            directly from your browser, with no backend server required.
-          </p>
-          <p class="muted-small">
-            Tip: update <code>zenodoCommunity</code> inside <code>data/config.json</code> if mirroring
-            another community slug.
-          </p>
-        </div>
-        <form id="zenodo-form" class="zenodo-form" novalidate>
-          <label for="zenodo-slug">Zenodo community slug</label>
-          <div class="form-row">
-            <input id="zenodo-slug" name="slug" type="text" placeholder="e.g. karawangdev" autocomplete="off" />
-            <button type="submit" class="btn-primary">Fetch records</button>
-          </div>
-          <div id="zenodo-status" class="state-box" role="status" aria-live="polite">
-            Waiting for Zenodo community sync.
-          </div>
-        </form>
-      </div>
-    </section>
-
     <section id="submit" class="submit-section" aria-labelledby="submit-heading">
       <h2 id="submit-heading" class="section-title">How to Submit a Paper</h2>
       <ol class="submit-steps">
@@ -142,14 +117,15 @@
           threat model, honest limitations, and citations stay consistent across every KarawangDev preprint.
         </li>
         <li>
-          <strong>Archive on Zenodo:</strong> Upload your compiled PDF to the
+          <strong>Publish to Zenodo:</strong> Upload your compiled PDF to the
           <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">karawangdev Zenodo community</a>
-          to mint a permanent DataCite DOI (use <code>zenodo.template.json</code> for metadata).
+          to mint a permanent DataCite DOI (use <code>zenodo.template.json</code> for metadata). Once accepted, it appears here automatically.
         </li>
         <li>
-          <strong>Register in the index:</strong> Open a pull request adding an entry to
-          <code>data/papers.json</code> (and optionally mirror the PDF) in
-          <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">karawangdev/journal</a>.
+          <strong>Optional extras:</strong> If you want to attach highlight bullets, a mirrored PDF, or benchmark JSON links,
+          open a pull request updating <code>data/papers.json</code> in
+          <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">karawangdev/journal</a>
+          matching the same DOI.
         </li>
       </ol>
       <div class="template-links">

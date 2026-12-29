@@ -4,28 +4,28 @@ Static overlay journal website for **`journal.karawangdev.com`**, pairing commun
 
 > **Note:** This is an open-access preprint overlay archive, not a peer-reviewed or SINTA-accredited journal.
 
+## How It Works (Single Source of Truth)
+
+1. **Zenodo (`karawangdev` community) is the automatic publishing source.** Upload a PDF preprint to Zenodo, accept it into the `karawangdev` community, and it appears automatically on `journal.karawangdev.com` with its minted DOI and citation tools.
+2. **`data/papers.json` is optional enrichment + offline fallback.** Entries matching a Zenodo DOI merge automatically to add highlight bullets, mirrored PDF links, source repo URLs, or benchmark JSON links without duplicating records.
+3. **No duplicate cards:** The newest paper displays in **Latest Preprint**. Additional papers appear below in **More Preprints** with search and topic filters.
+
 ## Structure
 
-- `index.html`: Semantic editorial layout with light/dark reading toggle, search/topic filters, Zenodo sync form, and citation dialog.
-- `assets/styles.css`: Warm archival-paper light palette (`#FAF7F2` / `#7A1F2B`) and dark reading-room palette (`#151311` / `#E28A95`), WCAG AA verified.
-- `assets/app.js`: Local index loader, Zenodo public API sync, search/filter, and BibTeX/plain-text citation modal.
-- `data/config.json`: Set `zenodoCommunity` to your Zenodo community slug once created.
-- `data/papers.json`: Curated paper index (currently contains `SEMU v0.3.1`).
+- `index.html`: Semantic editorial layout with KarawangTheme (`Pakisjaya` light / `Sanggabuana` dark), automatic Zenodo display, and citation dialog.
+- `assets/styles.css`: Official KarawangTheme palette (WCAG AA contrast verified).
+- `assets/app.js`: Automatic Zenodo community loader, DOI-based optional enrichment merge, deduplication, search/filter, and BibTeX/plain-text citation modal.
+- `data/config.json`: Zenodo community slug (`karawangdev`).
+- `data/papers.json`: Optional enrichment metadata & offline fallback.
 - `papers/`: Mirrored PDF preprints and reproducible benchmark JSON files.
+- `templates/`: Standardized Typst paper template (`karawangdev-paper.typ`), example source, compiled preview PDF, and `zenodo.template.json`.
 
 ## Deploy to Cloudflare Pages (`journal.karawangdev.com`)
 
-1. Push this repo to `karawangdev/journal`.
-2. In Cloudflare Pages, connect `karawangdev/journal` with:
-   - **Build command:** *(empty)*
-   - **Output directory:** `.`
-3. Add custom domain **`journal.karawangdev.com`**.
-
-## Connect Zenodo
-
-1. Create a Zenodo Community (for example, slug `karawangdev`).
-2. Upload your PDF preprint and assign it to that community to mint a permanent DOI.
-3. Update `data/config.json` with `"zenodoCommunity": "karawangdev"` and paste the minted DOI into `data/papers.json`.
+```sh
+CLOUDFLARE_ACCOUNT_ID=a585089e10cc46d6095f8aaec2cdfb45 \
+  wrangler pages deploy . --project-name=karawangdev-journal --branch=main
+```
 
 ## License
 

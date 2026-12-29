@@ -313,6 +313,16 @@ input::placeholder {
   border-bottom: 1px solid var(--border);
 }
 
+.featured-section .section-header {
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.featured-section .section-label,
+.featured-section .section-caption {
+  margin: 0;
+}
+
 .lead-paper {
   background: var(--surface);
   border: 1px solid var(--border);
