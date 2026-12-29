@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KarawangDev Journal: Open Preprint &amp; Artifact Archive</title>
+  <meta name="description" content="Open-access overlay research journal for KarawangDev preprints, reproducible artifacts, and experimental software systems. Backed by Zenodo." />
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-block">
+        <a class="brand-name" href="#top">KarawangDev Journal</a>
+        <p class="brand-sub">Open Preprints &amp; Reproducible Artifacts</p>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#papers">Papers</a>
+        <a href="#zenodo">Zenodo Sync</a>
+        <a href="#submit">Submit</a>
+        <button type="button" id="theme-toggle" class="btn-outline" aria-label="Switch color theme" aria-pressed="false">
+          Dark mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="top" class="intro">
+      <h1>Independent technical preprints, archived with Zenodo DOIs.</h1>
+      <p class="intro-lead">
+        KarawangDev Journal is a lightweight overlay publication for community research in systems,
+        compilers, cryptography experiments, and developer tools. Each paper pairs a PDF manuscript
+        with verifiable source code and benchmark artifacts.
+      </p>
+      <p class="status-note">
+        <strong>Notice:</strong> This is an open preprint overlay archive, not a peer-reviewed journal
+        and not SINTA-accredited. Claims are documented alongside honest limitations and reproducible data.
+      </p>
+    </section>
+
+    <section id="featured" class="featured-section" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="section-label">Lead Preprint</h2>
+      <div id="featured-slot"></div>
+    </section>
+
+    <section id="papers" class="catalog-section" aria-labelledby="papers-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="papers-heading" class="section-label">Published Index</h2>
+          <p class="section-caption" id="catalog-count">Loading index...</p>
+        </div>
+        <div class="controls">
+          <label class="sr-only" for="search-input">Filter papers</label>
+          <input id="search-input" type="search" placeholder="Search title, author, or keyword" autocomplete="off" />
+          <label class="sr-only" for="topic-filter">Filter by topic</label>
+          <select id="topic-filter">
+            <option value="">All topics</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="papers-status" class="state-box" role="status" aria-live="polite" hidden></div>
+      <div id="papers-list" class="paper-list"></div>
+    </section>
+
+    <section id="zenodo" class="zenodo-section" aria-labelledby="zenodo-heading">
+      <div class="zenodo-grid">
+        <div>
+          <h2 id="zenodo-heading" class="section-title">Zenodo Community Sync</h2>
+          <p>
+            Official DOIs are issued by CERN's Zenodo via DataCite. Enter a public Zenodo community slug
+            to fetch live records directly from the Zenodo API, with no backend server required.
+          </p>
+          <p class="muted-small">
+            Tip: set <code>zenodoCommunity</code> inside <code>data/config.json</code> once your community
+            is live so visitors load it automatically.
+          </p>
+        </div>
+        <form id="zenodo-form" class="zenodo-form" novalidate>
+          <label for="zenodo-slug">Zenodo community slug</label>
+          <div class="form-row">
+            <input id="zenodo-slug" name="slug" type="text" placeholder="e.g. karawangdev" autocomplete="off" />
+            <button type="submit" class="btn-primary">Fetch records</button>
+          </div>
+          <div id="zenodo-status" class="state-box" role="status" aria-live="polite">
+            No community slug configured yet. Showing the local curated index above.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="submit" class="submit-section" aria-labelledby="submit-heading">
+      <h2 id="submit-heading" class="section-title">How to Submit a Paper</h2>
+      <ol class="submit-steps">
+        <li>
+          <strong>Prepare paper and artifact:</strong> Publish source code and reproducible scripts in a public Git repository
+          with an open license and clear limitations.
+        </li>
+        <li>
+          <strong>Archive on Zenodo:</strong> Upload the PDF manuscript to
+          <a href="https://zenodo.org" target="_blank" rel="noopener noreferrer">zenodo.org</a>
+          to mint a permanent DOI, then add it to the community archive.
+        </li>
+        <li>
+          <strong>Register in the index:</strong> Open a pull request adding an entry to
+          <code>data/papers.json</code> (and the PDF if mirrored) in
+          <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">karawangdev/journal</a>.
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>KarawangDev Journal</strong> (<code>journal.karawangdev.com</code>). Open preprint overlay archive, MIT license.</p>
+      <div class="footer-links">
+        <a href="https://github.com/karawangdev" target="_blank" rel="noopener noreferrer">KarawangDev GitHub</a>
+        <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">Source Repo</a>
+        <a href="https://zenodo.org" target="_blank" rel="noopener noreferrer">Zenodo</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cite-dialog" class="cite-dialog" aria-labelledby="cite-title">
+    <div class="dialog-head">
+      <h2 id="cite-title">Cite this preprint</h2>
+      <button type="button" id="cite-close" class="btn-outline" aria-label="Close citation dialog">Close</button>
+    </div>
+    <div class="cite-tabs" role="tablist" aria-label="Citation format">
+      <button type="button" role="tab" id="tab-bibtex" aria-selected="true" class="tab-btn active">BibTeX</button>
+      <button type="button" role="tab" id="tab-plain" aria-selected="false" class="tab-btn">Plain text</button>
+    </div>
+    <pre id="cite-output" class="cite-pre" tabindex="0"></pre>
+    <div class="dialog-actions">
+      <span id="cite-feedback" class="muted-small" role="status" aria-live="polite"></span>
+      <button type="button" id="cite-copy" class="btn-primary">Copy citation</button>
+    </div>
+  </dialog>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

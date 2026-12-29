@@ -1,0 +1,27 @@
+[
+  {
+    "id": "semu-v0.3.1",
+    "volume": "Vol. 1",
+    "year": 2026,
+    "date": "2026-12-29",
+    "type": "Preprint",
+    "topic": "Cryptography",
+    "title": "SEMU: Deterministic Cross-Modal Honey Universes, Triple-Truth Vaults, and Suspicion-Inverting Decoys Against Automated Secret-Ranking Attackers",
+    "authors": ["Ahmad Zulkarnaen"],
+    "affiliation": "Independent Researcher (KarawangDev)",
+    "abstract": "Classic Honey Encryption prevents brute-force verification on single low-entropy ciphertexts by mapping wrong keys to plausible decoys, yet automated attackers inspect cross-document consistency and apply heuristic suspicion ranking. SEMU v0.3.1 explores three pure-Wang constructions atop a 512-bit duplex sponge: SILUMAN (fixed-length 128-byte triple-truth vault), FATAMORGANA (deterministic cross-modal alternate-universe generator across chat, reply, and JSON calendar records), and CERMIN (suspicion-inverting decoys evaluated against independent Shannon entropy, regex, and combined scanners over 300 wrong keys). Independent byte-level chi-square testing also uncovered and fixed a self-cancelling padding flaw in v0.3.0 (chi-square df=255 improved from 415.8 to 271.0).",
+    "doi": "",
+    "doiStatus": "Pending Zenodo upload",
+    "pdfUrl": "papers/semu-v0.3.1.pdf",
+    "resultsUrl": "papers/semu-v0.3.1-results.json",
+    "repoUrl": "https://github.com/madnaen/semu",
+    "releaseTag": "v0.3.1",
+    "license": "MIT",
+    "keywords": ["honey encryption", "cyber deception", "plausible deniability", "adversarial decoys", "WebAssembly", "Wang"],
+    "highlights": [
+      "CERMIN vs entropy/combined scanners: MRR 0.00332 (Recall@10 = 0%) across 300 wrong keys",
+      "FATAMORGANA cross-document consistency: 400/400 (100%) across 381 unique worlds",
+      "SILUMAN byte chi-square (df=255): 415.8 fixed to 271.0 (7.962 bits/byte)"
+    ]
+  }
+]
