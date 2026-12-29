@@ -69,9 +69,9 @@ Use the `#kd_bib((...))` helper in `karawangdev-paper.typ` for aligned hanging-i
 ## 6. Submission Checklist
 
 1. Build your PDF using `templates/karawangdev-paper.typ` and visually inspect every page for overflow or split tables.
-2. Fill metadata using `templates/zenodo.template.json` (include `community: karawangdev` and a `related_identifiers` link to your repo).
-3. Upload the PDF to [zenodo.org/communities/karawangdev](https://zenodo.org/communities/karawangdev/) and publish to mint a permanent DataCite DOI.
-4. Open a pull request adding your entry to `data/papers.json` in [github.com/karawangdev/journal](https://github.com/karawangdev/journal) (and optionally mirror the PDF in `papers/`).
+2. Fill metadata using `templates/zenodo.template.json` (Resource type: `Preprint`, Journal: `KarawangDev Journal`, and a `related_identifiers` link to your repo).
+3. Upload the PDF to [zenodo.org/communities/karawangdev](https://zenodo.org/communities/karawangdev/) and publish to mint a permanent DataCite DOI. Once accepted, it appears **automatically** on `journal.karawangdev.com`.
+4. **Optional:** Open a pull request in [github.com/karawangdev/journal](https://github.com/karawangdev/journal) to enrich the record in `data/papers.json` (highlights, mirrored PDF, raw benchmark JSON) or add a static Google Scholar page under `p/<slug>/`.
 
 ## Contact
 

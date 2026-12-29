@@ -116,6 +116,12 @@
     const pdfBtn = paper.pdfUrl
       ? `<a class="btn-primary" href="${escapeHtml(paper.pdfUrl)}" target="_blank" rel="noopener noreferrer">Open PDF</a>`
       : "";
+    const pageBtn = paper.pageUrl
+      ? `<a class="btn-outline" href="${escapeHtml(paper.pageUrl)}">Paper page</a>`
+      : "";
+    const playBtn = paper.playgroundUrl
+      ? `<a class="btn-outline" href="${escapeHtml(paper.playgroundUrl)}">Try WASM lab</a>`
+      : "";
     const zenodoBtn = paper.zenodoUrl
       ? `<a class="btn-outline" href="${escapeHtml(paper.zenodoUrl)}" target="_blank" rel="noopener noreferrer">Zenodo record</a>`
       : "";
@@ -126,6 +132,10 @@
       ? `<a class="btn-outline" href="${escapeHtml(paper.resultsUrl)}" target="_blank" rel="noopener noreferrer">Raw results JSON</a>`
       : "";
 
+    const titleHtml = paper.pageUrl
+      ? `<a class="paper-title-link" href="${escapeHtml(paper.pageUrl)}">${escapeHtml(paper.title)}</a>`
+      : escapeHtml(paper.title);
+
     slot.innerHTML = `
       <article class="lead-paper">
         <div class="paper-meta">
@@ -134,12 +144,14 @@
           <span>${escapeHtml(paper.date || String(paper.year || ""))}</span>
           ${paper.releaseTag ? `<span>Release ${escapeHtml(paper.releaseTag)}</span>` : ""}
         </div>
-        <h3>${escapeHtml(paper.title)}</h3>
+        <h3>${titleHtml}</h3>
         <p class="paper-authors">${escapeHtml((paper.authors || []).join(", "))}</p>
         <p class="paper-abstract">${escapeHtml(paper.abstract)}</p>
         ${highlights ? `<ul class="highlight-list">${highlights}</ul>` : ""}
         <div class="paper-actions">
           ${pdfBtn}
+          ${pageBtn}
+          ${playBtn}
           <button type="button" class="btn-outline" data-cite-id="${escapeHtml(paper.id)}">Cite</button>
           ${zenodoBtn}
           ${repoBtn}
@@ -269,6 +281,8 @@
         authors: extra.authors?.length ? extra.authors : r.authors,
         abstract: extra.abstract || r.abstract,
         pdfUrl: extra.pdfUrl || r.pdfUrl,
+        pageUrl: extra.pageUrl || r.pageUrl || "",
+        playgroundUrl: extra.playgroundUrl || r.playgroundUrl || "",
         resultsUrl: extra.resultsUrl || "",
         repoUrl: extra.repoUrl || r.repoUrl,
         releaseTag: extra.releaseTag || "",

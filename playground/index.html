@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEMU v0.3.1 WASM Playground | KarawangDev Journal</title>
+  <meta name="description" content="Run SEMU v0.3.1 directly in your browser using the 44 KB pure-Wang WebAssembly module: SILUMAN triple-truth vault, FATAMORGANA cross-modal universes, CERMIN bait ranker, and 256-bit sponge hash." />
+  <link rel="canonical" href="https://journal.karawangdev.com/playground/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo-square.png" />
+  <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+  <meta name="theme-color" content="#F7F5EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#090E0C" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="SEMU v0.3.1 WASM Playground | KarawangDev Journal" />
+  <meta property="og:description" content="Test SILUMAN, FATAMORGANA, CERMIN, and SEMU-Hash live in WebAssembly (44 KB, zero backend)." />
+  <meta property="og:url" content="https://journal.karawangdev.com/playground/" />
+  <meta property="og:image" content="https://journal.karawangdev.com/assets/og-cover.png" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261229d" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a class="brand-logo-link" href="/" aria-label="KarawangDev Journal home">
+          <img src="/assets/logo.webp" alt="KarawangDev logo" width="49" height="30" class="brand-logo" />
+        </a>
+        <div class="brand-block">
+          <a class="brand-name" href="/">KarawangDev Journal</a>
+          <p class="brand-sub">Open Preprints &amp; Reproducible Artifacts</p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/p/semu-v0.3.1/">Paper</a>
+        <a href="/playground/" aria-current="page">Playground</a>
+        <a href="/guide.html">Author Guide</a>
+        <button type="button" id="theme-toggle" class="btn-outline" aria-label="Switch color theme" aria-pressed="false">
+          Sanggabuana (Dark)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="intro" style="padding-bottom: 1.75rem;">
+      <span class="meta-tag">Interactive Artifact &middot; 44 KB WebAssembly</span>
+      <h1 style="margin-top: 0.45rem;">SEMU v0.3.1 Browser Playground</h1>
+      <p class="intro-lead">
+        Runs the exact pure-Wang <code>semu.wasm</code> module compiled with <code>wang_ir</code> locally in your browser (bit-exact parity with native ARM64). Zero data leaves your device.
+      </p>
+      <p class="status-note">
+        <strong>Experimental educational lab only.</strong> Do not enter real passwords, API tokens, or sensitive personal data. For context, read the <a href="/p/semu-v0.3.1/">SEMU v0.3.1 preprint</a> (DOI: <a href="https://doi.org/10.5281/zenodo.25745696" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25745696</a>).
+      </p>
+      <p id="wasm-status" class="muted-small" role="status" aria-live="polite" style="margin-top: 0.9rem;">Loading semu.wasm (44 KB)...</p>
+    </section>
+
+    <section class="playground-section" aria-label="SEMU interactive modules">
+      <div class="pg-tabs" role="tablist" aria-label="SEMU modules">
+        <button type="button" role="tab" id="pg-tab-siluman" aria-selected="true" aria-controls="panel-siluman" class="tab-btn active">SILUMAN (Triple-Truth Vault)</button>
+        <button type="button" role="tab" id="pg-tab-fata" aria-selected="false" aria-controls="panel-fata" class="tab-btn">FATAMORGANA (Worlds)</button>
+        <button type="button" role="tab" id="pg-tab-cermin" aria-selected="false" aria-controls="panel-cermin" class="tab-btn">CERMIN (AI Bait Trap)</button>
+        <button type="button" role="tab" id="pg-tab-hash" aria-selected="false" aria-controls="panel-hash" class="tab-btn">SEMU-Hash (256-bit)</button>
+      </div>
+
+      <!-- SILUMAN -->
+      <div id="panel-siluman" role="tabpanel" aria-labelledby="pg-tab-siluman" class="pg-panel">
+        <p class="muted-small">Pack 3 independent messages (max 31 bytes each) into one fixed 128-byte (256-hex, zero-delimiter) blob. Any wrong key returns <code>CERMIN</code> bait instead of an error.</p>
+        <div class="pg-grid-3">
+          <div class="pg-field">
+            <label for="s-m0">Message 1 (public)</label>
+            <input id="s-m0" type="text" maxlength="31" value="Grocery list: milk and eggs" />
+            <label for="s-k0">Key 1</label>
+            <input id="s-k0" type="text" value="pub" />
+          </div>
+          <div class="pg-field">
+            <label for="s-m1">Message 2 (decoy/work)</label>
+            <input id="s-m1" type="text" maxlength="31" value="Staging notes: dev only" />
+            <label for="s-k1">Key 2</label>
+            <input id="s-k1" type="text" value="work" />
+          </div>
+          <div class="pg-field">
+            <label for="s-m2">Message 3 (real)</label>
+            <input id="s-m2" type="text" maxlength="31" value="Meet at pier 9 at 21:00" />
+            <label for="s-k2">Key 3</label>
+            <input id="s-k2" type="text" value="real" />
+          </div>
+        </div>
+        <div class="paper-actions" style="margin-top: 1rem;">
+          <button type="button" id="s-pack-btn" class="btn-primary" disabled>Pack 128B SILUMAN blob</button>
+        </div>
+        <div class="pg-field" style="margin-top: 1rem;">
+          <label for="s-blob">Packed blob (256 hex chars)</label>
+          <textarea id="s-blob" class="pg-textarea" rows="3" spellcheck="false" readonly></textarea>
+        </div>
+        <div class="pg-open-row">
+          <div class="pg-field">
+            <label for="s-try-key">Open blob with key (try <code>pub</code>, <code>work</code>, <code>real</code>, or any wrong key like <code>hacker</code>)</label>
+            <div class="form-row">
+              <input id="s-try-key" type="text" value="hacker" />
+              <button type="button" id="s-open-btn" class="btn-outline" disabled>Open blob</button>
+            </div>
+          </div>
+        </div>
+        <pre id="s-output" class="cite-pre pg-output" tabindex="0">Click "Pack 128B SILUMAN blob" to start.</pre>
+      </div>
+
+      <!-- FATAMORGANA -->
+      <div id="panel-fata" role="tabpanel" aria-labelledby="pg-tab-fata" class="pg-panel" hidden>
+        <p class="muted-small">Enter any key to derive a deterministic 3-document alternate universe (chat, reply, and JSON calendar) sharing identical entities across all three records.</p>
+        <div class="pg-field">
+          <label for="f-key">Candidate key</label>
+          <div class="form-row">
+            <input id="f-key" type="text" value="wrong-alpha" />
+            <button type="button" id="f-gen-btn" class="btn-primary" disabled>Generate world</button>
+          </div>
+        </div>
+        <pre id="f-output" class="cite-pre pg-output" tabindex="0">Output appears here.</pre>
+      </div>
+
+      <!-- CERMIN -->
+      <div id="panel-cermin" role="tabpanel" aria-labelledby="pg-tab-cermin" class="pg-panel" hidden>
+        <p class="muted-small">Compare your plaintext secret against 100 generated <code>CERMIN</code> wrong-key baits using the built-in heuristic suspicion scorer and independent Shannon entropy (bits/char).</p>
+        <div class="pg-field">
+          <label for="c-msg">Real secret text</label>
+          <div class="form-row">
+            <input id="c-msg" type="text" value="Buy bread tomorrow" />
+            <button type="button" id="c-run-btn" class="btn-primary" disabled>Test vs 100 baits</button>
+          </div>
+        </div>
+        <pre id="c-output" class="cite-pre pg-output" tabindex="0">Click "Test vs 100 baits" to run the rank comparison.</pre>
+      </div>
+
+      <!-- HASH -->
+      <div id="panel-hash" role="tabpanel" aria-labelledby="pg-tab-hash" class="pg-panel" hidden>
+        <p class="muted-small">Compute a deterministic 256-bit digest using the 512-bit <code>SEMU-Core</code> duplex sponge (4 rounds, Mode 2).</p>
+        <div class="pg-field">
+          <label for="h-input">Input text</label>
+          <div class="form-row">
+            <input id="h-input" type="text" value="hello world" />
+            <button type="button" id="h-run-btn" class="btn-primary" disabled>Compute hash</button>
+          </div>
+        </div>
+        <pre id="h-output" class="cite-pre pg-output" tabindex="0">Output appears here.</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo.webp" alt="KarawangDev" width="32" height="20" class="footer-logo" />
+        <p><strong>KarawangDev Journal</strong> (<code>journal.karawangdev.com</code>). Open preprint overlay archive, MIT license.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:halo@karawangdev.com">halo@karawangdev.com</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="/p/semu-v0.3.1/">SEMU Preprint</a>
+        <a href="https://github.com/madnaen/semu" target="_blank" rel="noopener noreferrer">SEMU Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/playground/playground.js?v=20261229d" defer></script>
+</body>
+</html>

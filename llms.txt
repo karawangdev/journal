@@ -6,15 +6,20 @@ Note: KarawangDev Journal is a preprint overlay archive, not a peer-reviewed jou
 
 ## Key Links
 - Website: https://journal.karawangdev.com/
+- RSS Feed: https://journal.karawangdev.com/feed.xml
+- Author Guide: https://journal.karawangdev.com/guide.html
+- SEMU WASM Playground: https://journal.karawangdev.com/playground/
 - Zenodo Community: https://zenodo.org/communities/karawangdev/
 - Source Repository: https://github.com/karawangdev/journal
 - Contact: halo@karawangdev.com
 - Main Community Site: https://karawangdev.com
 
 ## Preprints
-- SEMU v0.3.1 (2026): https://journal.karawangdev.com/papers/semu-v0.3.1.pdf
+- SEMU v0.3.1 (2026): https://journal.karawangdev.com/p/semu-v0.3.1/
+  PDF: https://journal.karawangdev.com/papers/semu-v0.3.1.pdf
   DOI: https://doi.org/10.5281/zenodo.25745696
   Zenodo Record: https://zenodo.org/records/25745696
+  Playground (44 KB WASM): https://journal.karawangdev.com/playground/
   Source: https://github.com/madnaen/semu
   Raw Benchmark JSON: https://journal.karawangdev.com/papers/semu-v0.3.1-results.json
 

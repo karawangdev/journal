@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>KarawangDev Journal</title>
+    <link>https://journal.karawangdev.com/</link>
+    <description>Open-access preprint overlay archive for community research, reproducible artifacts, and experimental software systems from KarawangDev. Backed by Zenodo DOIs.</description>
+    <language>en</language>
+    <atom:link href="https://journal.karawangdev.com/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 29 Dec 2026 08:23:55 GMT</lastBuildDate>
+    <item>
+      <title>SEMU v0.3.1: Deterministic Cross-Modal Honey Universes, Triple-Truth Vaults, and Suspicion-Inverting Decoys Against Automated Secret-Ranking Attackers</title>
+      <link>https://journal.karawangdev.com/p/semu-v0.3.1/</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.25745696</guid>
+      <pubDate>Tue, 29 Dec 2026 08:23:55 GMT</pubDate>
+      <author>azulkarnaen@outlook.com (Ahmad Zulkarnaen)</author>
+      <description>Experimental pure-Wang cryptography and cyber-deception lab introducing SILUMAN (128-byte triple-truth vault), FATAMORGANA (deterministic cross-modal alternate-universe generator), and CERMIN (suspicion-inverting decoys evaluated against Shannon entropy, regex, and combined scanners over 300 wrong keys). Includes reproducible benchmarks and chi-square padding bug discovery. DOI: 10.5281/zenodo.25745696. PDF: https://journal.karawangdev.com/papers/semu-v0.3.1.pdf</description>
+      <enclosure url="https://journal.karawangdev.com/papers/semu-v0.3.1.pdf" length="324204" type="application/pdf" />
+    </item>
+  </channel>
+</rss>

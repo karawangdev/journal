@@ -6,6 +6,7 @@
   <title>KarawangDev Journal: Open Preprint &amp; Artifact Archive</title>
   <meta name="description" content="Open-access overlay research journal for KarawangDev preprints, reproducible artifacts, and experimental software systems. Backed by Zenodo." />
   <link rel="canonical" href="https://journal.karawangdev.com/" />
+  <link rel="alternate" type="application/rss+xml" title="KarawangDev Journal RSS" href="/feed.xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo-square.png" />
   <link rel="icon" type="image/webp" href="/assets/logo.webp" />
@@ -37,10 +38,21 @@
       "url": "https://karawangdev.com",
       "email": "halo@karawangdev.com",
       "logo": "https://journal.karawangdev.com/assets/logo-square.png"
-    }
+    },
+    "hasPart": [
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "SEMU: Deterministic Cross-Modal Honey Universes, Triple-Truth Vaults, and Suspicion-Inverting Decoys Against Automated Secret-Ranking Attackers",
+        "author": { "@type": "Person", "name": "Ahmad Zulkarnaen" },
+        "datePublished": "2026-12-29",
+        "url": "https://journal.karawangdev.com/p/semu-v0.3.1/",
+        "sameAs": "https://doi.org/10.5281/zenodo.25745696",
+        "identifier": "10.5281/zenodo.25745696"
+      }
+    ]
   }
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=20261229c" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261229d" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,8 +70,9 @@
       </div>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#featured">Papers</a>
+        <a href="playground/">Playground</a>
+        <a href="guide.html">Author Guide</a>
         <a href="#submit">Submit</a>
-        <a href="#contact">Contact</a>
         <button type="button" id="theme-toggle" class="btn-outline" aria-label="Switch color theme" aria-pressed="false">
           Sanggabuana (Dark)
         </button>
@@ -132,7 +145,7 @@
         <a class="btn-primary" href="templates/karawangdev-paper-template.pdf" target="_blank" rel="noopener noreferrer">Preview template PDF</a>
         <a class="btn-outline" href="templates/karawangdev-paper.typ" target="_blank" rel="noopener noreferrer">Download Typst template</a>
         <a class="btn-outline" href="templates/example-paper.typ" target="_blank" rel="noopener noreferrer">Example source (.typ)</a>
-        <a class="btn-outline" href="AUTHOR_GUIDE.md" target="_blank" rel="noopener noreferrer">Author guide</a>
+        <a class="btn-outline" href="guide.html">Author guide</a>
         <a class="btn-outline" href="templates/zenodo.template.json" target="_blank" rel="noopener noreferrer">Zenodo metadata JSON</a>
       </div>
     </section>
@@ -171,6 +184,8 @@
       </div>
       <div class="footer-links">
         <a href="mailto:halo@karawangdev.com">halo@karawangdev.com</a>
+        <a href="feed.xml">RSS</a>
+        <a href="guide.html">Author Guide</a>
         <a href="https://karawangdev.com" target="_blank" rel="noopener noreferrer">KarawangDev</a>
         <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">Zenodo</a>
@@ -194,6 +209,6 @@
     </div>
   </dialog>
 
-  <script src="assets/app.js?v=20261229b" defer></script>
+  <script src="assets/app.js?v=20261229d" defer></script>
 </body>
 </html>

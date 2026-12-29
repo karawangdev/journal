@@ -15,6 +15,8 @@
     "zenodoUrl": "https://zenodo.org/records/25745696",
     "doiStatus": "",
     "pdfUrl": "papers/semu-v0.3.1.pdf",
+    "pageUrl": "p/semu-v0.3.1/",
+    "playgroundUrl": "playground/",
     "resultsUrl": "papers/semu-v0.3.1-results.json",
     "repoUrl": "https://github.com/madnaen/semu",
     "releaseTag": "v0.3.1",
