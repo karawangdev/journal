@@ -1,7 +1,7 @@
 {
   "journalName": "KarawangDev Journal",
   "domain": "journal.karawangdev.com",
-  "zenodoCommunity": "",
+  "zenodoCommunity": "karawangdev",
   "zenodoApiBase": "https://zenodo.org/api/records",
   "githubOrg": "https://github.com/karawangdev"
 }
