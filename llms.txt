@@ -16,7 +16,8 @@ Note: KarawangDev Journal is a preprint overlay archive, not a peer-reviewed jou
   Source: https://github.com/madnaen/semu
   Raw Benchmark JSON: https://journal.karawangdev.com/papers/semu-v0.3.1-results.json
 
-## Author Templates
+## Author Templates & Guidelines
+- Author Guidelines: https://journal.karawangdev.com/AUTHOR_GUIDE.md
 - Typst Template: https://journal.karawangdev.com/templates/karawangdev-paper.typ
 - Example Source: https://journal.karawangdev.com/templates/example-paper.typ
 - Template Preview PDF: https://journal.karawangdev.com/templates/karawangdev-paper-template.pdf
