@@ -13,6 +13,8 @@ Note: KarawangDev Journal is a preprint overlay archive, not a peer-reviewed jou
 
 ## Preprints
 - SEMU v0.3.1 (2026): https://journal.karawangdev.com/papers/semu-v0.3.1.pdf
+  DOI: https://doi.org/10.5281/zenodo.25745696
+  Zenodo Record: https://zenodo.org/records/25745696
   Source: https://github.com/madnaen/semu
   Raw Benchmark JSON: https://journal.karawangdev.com/papers/semu-v0.3.1-results.json
 
