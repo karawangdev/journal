@@ -1,13 +1,15 @@
 :root {
-  --bg: #FAF7F2;
+  /* Official KarawangTheme: Pakisjaya (Light, 0 mdpl) */
+  color-scheme: light;
+  --bg: #F7F5EE;
   --surface: #FFFFFF;
-  --surface-subtle: #F2EDE4;
-  --ink: #1E1B18;
-  --ink-muted: #575047;
-  --border: #D6CEC2;
-  --border-strong: #8C8275;
-  --accent: #7A1F2B;
-  --accent-hover: #5C1620;
+  --surface-subtle: #EFECE3;
+  --ink: #161B18;
+  --ink-muted: #56665E;
+  --border: #E2DFD4;
+  --border-strong: #56665E;
+  --accent: #047857;
+  --accent-hover: #065F46;
   --accent-ink: #FFFFFF;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -17,16 +19,18 @@
 }
 
 [data-theme="dark"] {
-  --bg: #151311;
-  --surface: #1E1B18;
-  --surface-subtle: #26221E;
-  --ink: #F2EDE4;
-  --ink-muted: #B8AFA3;
-  --border: #3D362F;
-  --border-strong: #7A7065;
-  --accent: #E28A95;
-  --accent-hover: #F0A6AF;
-  --accent-ink: #151311;
+  /* Official KarawangTheme: Sanggabuana (Dark, 1,291 mdpl) */
+  color-scheme: dark;
+  --bg: #090E0C;
+  --surface: #101714;
+  --surface-subtle: #16201C;
+  --ink: #E4ECE7;
+  --ink-muted: #B3C5BB;
+  --border: #1C2A23;
+  --border-strong: #7B9487;
+  --accent: #34D399;
+  --accent-hover: #6EE7B7;
+  --accent-ink: #05140E;
 }
 
 *, *::before, *::after {
@@ -521,8 +525,15 @@ input::placeholder {
   color: var(--ink);
 }
 
+.template-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
 .cite-dialog::backdrop {
-  background: rgba(21, 19, 17, 0.55);
+  background: rgba(6, 9, 8, 0.65);
 }
 
 .dialog-head {

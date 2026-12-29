@@ -1,0 +1,31 @@
+{
+  "title": "Your Paper Title",
+  "description": "Concise abstract describing your research, reproducible artifact, and limitations.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Last, First",
+      "affiliation": "Independent Researcher (KarawangDev)"
+    }
+  ],
+  "keywords": [
+    "computer science",
+    "open science",
+    "reproducible research"
+  ],
+  "communities": [
+    {
+      "identifier": "karawangdev"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/karawangdev/your-repo",
+      "scheme": "url"
+    }
+  ]
+}

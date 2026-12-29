@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KarawangDev Journal: Open Preprint &amp; Artifact Archive</title>
   <meta name="description" content="Open-access overlay research journal for KarawangDev preprints, reproducible artifacts, and experimental software systems. Backed by Zenodo." />
-  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F7F5EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#090E0C" media="(prefers-color-scheme: dark)" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -23,7 +23,7 @@
         <a href="#zenodo">Zenodo Sync</a>
         <a href="#submit">Submit</a>
         <button type="button" id="theme-toggle" class="btn-outline" aria-label="Switch color theme" aria-pressed="false">
-          Dark mode
+          Sanggabuana (Dark)
         </button>
       </nav>
     </div>
@@ -98,20 +98,26 @@
       <h2 id="submit-heading" class="section-title">How to Submit a Paper</h2>
       <ol class="submit-steps">
         <li>
-          <strong>Prepare paper and artifact:</strong> Publish source code and reproducible scripts in a public Git repository
-          with an open license and clear limitations.
+          <strong>Use the paper template:</strong> Start from the Typst template below so layout, abstract,
+          threat model, honest limitations, and citations stay consistent across every KarawangDev preprint.
         </li>
         <li>
-          <strong>Archive on Zenodo:</strong> Upload the PDF manuscript to
-          <a href="https://zenodo.org" target="_blank" rel="noopener noreferrer">zenodo.org</a>
-          to mint a permanent DOI, then add it to the community archive.
+          <strong>Archive on Zenodo:</strong> Upload your compiled PDF to the
+          <a href="https://zenodo.org/communities/karawangdev/" target="_blank" rel="noopener noreferrer">karawangdev Zenodo community</a>
+          to mint a permanent DataCite DOI (use <code>zenodo.template.json</code> for metadata).
         </li>
         <li>
           <strong>Register in the index:</strong> Open a pull request adding an entry to
-          <code>data/papers.json</code> (and the PDF if mirrored) in
+          <code>data/papers.json</code> (and optionally mirror the PDF) in
           <a href="https://github.com/karawangdev/journal" target="_blank" rel="noopener noreferrer">karawangdev/journal</a>.
         </li>
       </ol>
+      <div class="template-links">
+        <a class="btn-primary" href="templates/karawangdev-paper-template.pdf" target="_blank" rel="noopener noreferrer">Preview template PDF</a>
+        <a class="btn-outline" href="templates/karawangdev-paper.typ" target="_blank" rel="noopener noreferrer">Download Typst template</a>
+        <a class="btn-outline" href="templates/example-paper.typ" target="_blank" rel="noopener noreferrer">Example source (.typ)</a>
+        <a class="btn-outline" href="templates/zenodo.template.json" target="_blank" rel="noopener noreferrer">Zenodo metadata JSON</a>
+      </div>
     </section>
   </main>
 

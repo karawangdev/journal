@@ -24,7 +24,7 @@
     const btn = el("theme-toggle");
     if (btn) {
       const isDark = theme === "dark";
-      btn.textContent = isDark ? "Light mode" : "Dark mode";
+      btn.textContent = isDark ? "Pakisjaya (Light)" : "Sanggabuana (Dark)";
       btn.setAttribute("aria-pressed", String(isDark));
     }
     try {
