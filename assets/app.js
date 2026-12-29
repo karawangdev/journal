@@ -305,7 +305,7 @@
       state.papers = mergePaperLists(remote, localPapers);
       renderFeatured(state.papers[0]);
       renderList();
-      status.textContent = `Synced with Zenodo (${remote.length} published)`;
+      status.innerHTML = `Auto-synced from <a href="https://zenodo.org/communities/${encodeURIComponent(slug)}/" target="_blank" rel="noopener noreferrer">Zenodo (${escapeHtml(slug)})</a> &middot; ${remote.length} published`;
     } catch (_) {
       status.textContent = `Showing local mirror (Zenodo unavailable)`;
     }
