@@ -137,11 +137,17 @@ code {
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
+  height: 30px;
+  width: auto;
   object-fit: contain;
   border-radius: var(--radius-sm);
   display: block;
+  transition: filter 140ms ease;
+}
+
+[data-theme="dark"] .brand-logo,
+[data-theme="dark"] .footer-logo {
+  filter: invert(1);
 }
 
 .brand-name {
@@ -535,11 +541,12 @@ input::placeholder {
 }
 
 .footer-logo {
-  width: 24px;
-  height: 24px;
+  height: 20px;
+  width: auto;
   object-fit: contain;
   border-radius: 3px;
   flex-shrink: 0;
+  transition: filter 140ms ease;
 }
 
 .submit-steps {
